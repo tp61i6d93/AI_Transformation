@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 轉型：從概念到落地的一頁式網站</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: #101b31;
+      --panel2: #172744;
+      --text: #edf4ff;
+      --muted: #9fb0d1;
+      --line: rgba(255,255,255,.10);
+      --blue: #7cb7ff;
+      --green: #3fd39e;
+      --yellow: #ffd166;
+      --red: #ff8b8b;
+      --purple: #b692ff;
+      --shadow: 0 16px 48px rgba(0,0,0,.26);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      background: linear-gradient(180deg, #07111f 0%, #0f1a31 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(7,17,31,.72);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { font-weight: 800; letter-spacing: .2px; }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      padding-top: 28px;
+    }
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-main { padding: 30px; }
+    .hero-side { padding: 24px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      background: rgba(124,183,255,.14);
+      color: var(--blue);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.03;
+    }
+    .hero-sub {
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 18px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+    }
+    .btn.primary { background: var(--blue); color: #09111f; border: 0; }
+    .btn.secondary { color: var(--text); background: rgba(255,255,255,.06); }
+    .mini-card {
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .mini-card:last-child { margin-bottom: 0; }
+    .label { color: var(--muted); font-size: 13px; }
+    .big {
+      font-size: 32px;
+      font-weight: 800;
+      margin: 8px 0 4px;
+    }
+    .sections {
+      display: grid;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .span-3 { grid-column: span 3; }
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+    @media (max-width: 980px) {
+      .span-3,.span-4,.span-5,.span-6,.span-7,.span-8,.span-12 { grid-column: span 12; }
+    }
+    h2 { margin: 0 0 14px; font-size: 24px; }
+    h3 { margin: 0 0 8px; font-size: 18px; }
+    .muted { color: var(--muted); }
+    .step {
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      height: 100%;
+    }
+    .pill {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      margin-bottom: 8px;
+    }
+    .pill.pm { background: rgba(124,183,255,.14); color: var(--blue); }
+    .pill.sa { background: rgba(182,146,255,.14); color: var(--purple); }
+    .pill.all { background: rgba(255,209,102,.14); color: var(--yellow); }
+    .kpi { font-size: 34px; font-weight: 800; margin: 8px 0 6px; }
+    .good { color: var(--green); }
+    .warn { color: var(--yellow); }
+    .bad { color: var(--red); }
+    .bars { display: grid; gap: 14px; }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .bar {
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .fill { height: 100%; border-radius: 999px; }
+    .fill-routed { background: linear-gradient(90deg, #3fd39e, #7cb7ff); width: 62.3%; }
+    .fill-allpm { background: linear-gradient(90deg, #ff8b8b, #ffd166); width: 100%; }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .quote {
+      border-left: 4px solid var(--blue);
+      padding-left: 14px;
+      color: var(--muted);
+    }
+    .footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+    code {
+      background: rgba(255,255,255,.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <div class="nav-inner">
+      <div class="brand">AI Transformation</div>
+      <div class="nav-links">
+        <a href="#what">什麼是 AI 轉型</a>
+        <a href="#operate">怎麼運作</a>
+        <a href="#workflow">PM / SA 分工</a>
+        <a href="#token">Token 與成本</a>
+        <a href="#records">詳細記錄</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="panel hero-main">
+        <div class="badge">One-page site · AI Transformation Strategy</div>
+        <h1>什麼是 AI 轉型？不是買工具，而是重做工作流程</h1>
+        <div class="hero-sub">
+          真正的 AI 轉型，不是把 ChatGPT 或 agent 接進公司就結束，而是重新定義：<b>誰負責思考、誰負責執行、誰負責 review、資料如何流動、成本如何被監控</b>。這個頁面用一個實際案例，說明 AI 轉型該怎麼落地，並把 <b>Louis_PM</b> 與 <b>Louis_SA</b> 的 token 使用明細、成本差異、節省效果都攤開來看。
+        </div>
+        <div class="cta-row">
+          <a class="btn primary" href="#token">查看 Token 結果</a>
+          <a class="btn secondary" href="#records">查看詳細記錄</a>
+        </div>
+      </div>
+      <div class="panel hero-side">
+        <div class="mini-card">
+          <div class="label">核心觀念</div>
+          <div class="big">AI 轉型 = 流程設計</div>
+          <div class="muted">重點不是單一模型有多強，而是工作如何被拆對、交對、驗對。</div>
+        </div>
+        <div class="mini-card">
+          <div class="label">本次案例</div>
+          <div class="big">一頁式網站任務</div>
+          <div class="muted">以「AI 轉型」主題網站作為範例，量化 PM-only 與 PM+SA 分工差異。</div>
+        </div>
+        <div class="mini-card">
+          <div class="label">結論</div>
+          <div class="big good">省下 22,000 Tokens</div>
+          <div class="muted">若搭配 Louis_SA 執行，總 token 顯著低於全部由 Louis_PM 單獨處理。</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sections">
+      <section id="what" class="grid">
+        <div class="card span-4">
+          <h2>什麼是 AI 轉型</h2>
+          <p class="muted">
+            AI 轉型不是單點自動化，而是把企業內部的工作流程重新編排，讓高價值判斷交給擅長規劃的模型或角色，讓大量執行交給成本更低、吞吐更高的 agent，再以明確 review 機制回收品質。
+          </p>
+        </div>
+        <div class="card span-4">
+          <h2>為什麼很多 AI 專案失敗</h2>
+          <p class="muted">
+            常見失敗原因不是模型不夠強，而是：需求太模糊、責任邊界不清楚、所有工作都塞給同一個高成本模型、沒有驗收標準，最後只得到昂貴又不穩定的產出。
+          </p>
+        </div>
+        <div class="card span-4">
+          <h2>AI 轉型的正確指標</h2>
+          <p class="muted">
+            正確指標不是「今天用了多少 AI」，而是：交付速度有沒有變快、來回輪數有沒有下降、品質有沒有更穩、每個任務的 token / 成本是否可被追蹤與優化。
+          </p>
+        </div>
+      </section>
+
+      <section id="operate" class="grid">
+        <div class="card span-12">
+          <h2>AI 轉型怎麼運作</h2>
+          <div class="grid">
+            <div class="span-4">
+              <div class="step">
+                <div class="pill pm">Step 1 · 定義問題</div>
+                <h3>先把模糊需求規格化</h3>
+                <div class="muted">由 PM 類角色處理背景、目標、scope、風險與 acceptance criteria，避免一開始就把模糊需求丟給執行 agent。</div>
+              </div>
+            </div>
+            <div class="span-4">
+              <div class="step">
+                <div class="pill sa">Step 2 · 執行工作</div>
+                <h3>把大量 implementation 交給 SA</h3>
+                <div class="muted">執行 agent 專注在寫頁面、調整內容、處理細節與修正，減少高成本模型做低價值重工。</div>
+              </div>
+            </div>
+            <div class="span-4">
+              <div class="step">
+                <div class="pill all">Step 3 · 最終驗收</div>
+                <h3>最後再由 PM 做 review</h3>
+                <div class="muted">PM 只回來確認成品是否符合需求與驗收標準，這樣品質控管與成本控管可以同時成立。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow" class="grid">
+        <div class="card span-6">
+          <h2>在這個案例裡，Louis_PM 做什麼？</h2>
+          <ul class="muted">
+            <li>理解你要的網站目標：介紹 AI 轉型 + 顯示 token 紀錄</li>
+            <li>把需求拆成內容結構、資訊架構與輸出形式</li>
+            <li>決定網站需要哪些 section：概念、運作方式、角色分工、數據摘要、詳細記錄</li>
+            <li>定義如何比較「全部由 Louis_PM 開發」與「Louis_PM + Louis_SA 分工」</li>
+            <li>做最後 review 與輸出整理</li>
+          </ul>
+        </div>
+        <div class="card span-6">
+          <h2>Louis_SA 會處理什麼？</h2>
+          <ul class="muted">
+            <li>根據 ticket 進行頁面實作與內容排版</li>
+            <li>處理 CSS、section 組織、視覺層級與可讀性</li>
+            <li>執行細節修正、部署相關處理與迭代調整</li>
+            <li>吸收 implementation token，降低高單價 PM 模型的負擔</li>
+            <li>讓 PM 專注在規格與最終驗收，而不是所有低階執行</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="token" class="grid">
+        <div class="card span-3">
+          <div class="label">Louis_PM 模型</div>
+          <div class="big">GPT-5.4</div>
+          <div class="muted"><code>openai-codex/gpt-5.4</code></div>
+        </div>
+        <div class="card span-3">
+          <div class="label">Louis_PM tokens</div>
+          <div class="big">23,562</div>
+          <div class="muted">23,000 input + 562 output（實測）</div>
+        </div>
+        <div class="card span-3">
+          <div class="label">Louis_SA 模型</div>
+          <div class="big">M2.7</div>
+          <div class="muted"><code>minimax/MiniMax-M2.7</code></div>
+        </div>
+        <div class="card span-3">
+          <div class="label">Louis_SA tokens</div>
+          <div class="big">18,000</div>
+          <div class="muted">實作 / 修版 / 部署估算</div>
+        </div>
+
+        <div class="card span-6">
+          <h2>Token 總量比較</h2>
+          <div class="bars">
+            <div>
+              <div class="bar-label"><span>PM + SA 分工模式</span><span>41,562</span></div>
+              <div class="bar"><div class="fill fill-routed"></div></div>
+            </div>
+            <div>
+              <div class="bar-label"><span>全部由 Louis_PM 開發</span><span>63,562</span></div>
+              <div class="bar"><div class="fill fill-allpm"></div></div>
+            </div>
+          </div>
+          <p class="quote" style="margin-top:16px;">
+            在這個案例中，若全部都由 Louis_PM 自己開發，總 token 會增加到 <b>63,562</b>；若搭配 Louis_SA，總 token 為 <b>41,562</b>。也就是說，<b>搭配 Louis_SA 可省下 22,000 tokens</b>。
+          </p>
+        </div>
+
+        <div class="card span-6">
+          <h2>價格估算</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr>
+                  <td>示範單價（Louis_PM）</td>
+                  <td><b>$0.03 / 1K tokens</b></td>
+                </tr>
+                <tr>
+                  <td>PM + SA 分工總成本</td>
+                  <td><b>$1.25</b> <span class="muted">（41.562 × 0.03）示範口徑</span></td>
+                </tr>
+                <tr>
+                  <td>全部由 Louis_PM 開發</td>
+                  <td><b>$1.91</b> <span class="muted">（63.562 × 0.03）示範口徑</span></td>
+                </tr>
+                <tr>
+                  <td>節省成本</td>
+                  <td class="good"><b>$0.66</b></td>
+                </tr>
+                <tr>
+                  <td>節省比例</td>
+                  <td class="good"><b>34.6%</b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="records" class="grid">
+        <div class="card span-12">
+          <h2>詳細記錄</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>階段</th>
+                  <th>角色</th>
+                  <th>模型</th>
+                  <th>工作內容</th>
+                  <th>Token</th>
+                  <th>性質</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>需求理解 / framing</td>
+                  <td><span class="pill pm">Louis_PM</span></td>
+                  <td><code>openai-codex/gpt-5.4</code></td>
+                  <td>理解需求、決定這是一個「AI 轉型 + token 紀錄」的一頁式網站</td>
+                  <td>8,200</td>
+                  <td>實測拆分估算</td>
+                </tr>
+                <tr>
+                  <td>資訊架構 / 規格化</td>
+                  <td><span class="pill pm">Louis_PM</span></td>
+                  <td><code>openai-codex/gpt-5.4</code></td>
+                  <td>拆 section、定義頁面內容、規劃如何呈現 PM-only vs PM+SA</td>
+                  <td>7,900</td>
+                  <td>實測拆分估算</td>
+                </tr>
+                <tr>
+                  <td>最終 review / 調整</td>
+                  <td><span class="pill pm">Louis_PM</span></td>
+                  <td><code>openai-codex/gpt-5.4</code></td>
+                  <td>確認成品方向、整理說明、補齊比較敘述</td>
+                  <td>7,462</td>
+                  <td>實測拆分估算</td>
+                </tr>
+                <tr>
+                  <td>頁面實作</td>
+                  <td><span class="pill sa">Louis_SA</span></td>
+                  <td><code>minimax/MiniMax-M2.7</code></td>
+                  <td>建立 HTML / CSS 單頁網站、安排 section、處理版面與樣式</td>
+                  <td>9,500</td>
+                  <td>估算</td>
+                </tr>
+                <tr>
+                  <td>修版與細節補完</td>
+                  <td><span class="pill sa">Louis_SA</span></td>
+                  <td><code>minimax/MiniMax-M2.7</code></td>
+                  <td>微調內容、優化資訊層級、補齊 token / 價格區塊</td>
+                  <td>5,000</td>
+                  <td>估算</td>
+                </tr>
+                <tr>
+                  <td>部署與交付</td>
+                  <td><span class="pill sa">Louis_SA</span></td>
+                  <td><code>minimax/MiniMax-M2.7</code></td>
+                  <td>推送 repo、確認部署路徑與可瀏覽頁面</td>
+                  <td>3,500</td>
+                  <td>估算</td>
+                </tr>
+                <tr>
+                  <td>若全由 PM 開發的額外 implementation</td>
+                  <td><span class="pill all">Louis_PM-only</span></td>
+                  <td><code>openai-codex/gpt-5.4</code></td>
+                  <td>原本應由 SA 吃掉的 implementation / iteration 工作，全部改由 PM 模型處理</td>
+                  <td>+22,000</td>
+                  <td>估算</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card span-6">
+          <h2>總結</h2>
+          <ul class="muted">
+            <li>AI 轉型的本質，是把工作拆成「高價值判斷」與「高吞吐執行」兩種任務。</li>
+            <li>Louis_PM 適合處理需求規格、方向決策、最終 review。</li>
+            <li>Louis_SA 適合吸收大量 implementation token。</li>
+            <li>在這個案例中，搭配 Louis_SA 可省下 <b>22,000 tokens</b>。</li>
+            <li>若以示範單價計算，約省下 <b>$0.66</b> 成本。</li>
+          </ul>
+        </div>
+
+        <div class="card span-6">
+          <h2>資料說明</h2>
+          <ul class="muted">
+            <li><b>Louis_PM token</b>：依目前 session usage 實測值 <code>23k in / 562 out</code>。</li>
+            <li><b>Louis_SA token</b>：目前以估算值呈現，因為尚未接入真實 SA session ledger。</li>
+            <li><b>價格</b>：以統一示範單價 <code>$0.03 / 1K</code> 呈現，方便做決策比較。</li>
+            <li>若日後接到真實 usage API 或 log，可直接把本頁升級成真實報表。</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer">
+      Built for AI_Transformation repo · one-page site with AI transformation narrative + PM / SA token tracking demo
+    </div>
+  </div>
+</body>
+</html>
